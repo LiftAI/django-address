@@ -31,6 +31,14 @@ function initMap() {
       }
     });
 
+    // Enter picks the highlighted suggestion. Don't let it also submit the form,
+    // because the components are only filled in later, on place_changed.
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+      }
+    });
+
     var autocomplete = new google.maps.places.Autocomplete(input);
     autocomplete.addListener('place_changed', function () {
       var place = autocomplete.getPlace();
